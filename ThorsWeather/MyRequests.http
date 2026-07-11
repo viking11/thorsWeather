@@ -23,3 +23,14 @@ DELETE HTTP://localhost:5027/todos/2
 ###
 
 GET HTTP://localhost:5027/tasks/2
+
+###
+
+GET HTTPS://localhost:7129/api/dmi
+###
+
+GET HTTP://localhost:5027/api/dmi
+
+###
+
+GET HTTPS://localhost:7129/api/dmi/import
