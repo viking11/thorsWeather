@@ -7,7 +7,6 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<DMIContext>(opt =>
     opt.UseSqlite(builder.Configuration["ConnectionString"])
 );
-builder.Services.AddSingleton<IDMIClient, DMIClient>();
 builder.Services.AddHttpClient<IDMIClient, DMIClient>(client =>
 {
     var url = builder.Configuration["DMIUrl"];
