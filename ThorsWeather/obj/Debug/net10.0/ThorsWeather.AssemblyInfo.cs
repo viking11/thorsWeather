@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ThorsWeather")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3453865991add8c73af5e6313801cdcd6482fe09")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5c6c251387202d7657fec3b2a0d1c4a111e0660c")]
 [assembly: System.Reflection.AssemblyProductAttribute("ThorsWeather")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ThorsWeather")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

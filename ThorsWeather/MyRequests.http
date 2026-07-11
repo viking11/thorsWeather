@@ -1,31 +1,3 @@
-GET HTTP://localhost:5027/todos
-
-###
-
-POST HTTP://localhost:5027/todos
-Content-Type: application/json
-
-{
-    "id": 2,
-    "name": "Write another demo",
-    "dueDate": "2023-12-31",
-    "isCompleted": false
-}
-
-###
-
-GET HTTP://localhost:5027/todos/2
-
-###
-
-DELETE HTTP://localhost:5027/todos/2
-
-###
-
-GET HTTP://localhost:5027/tasks/2
-
-###
-
 GET HTTPS://localhost:7129/api/dmi
 ###
 
