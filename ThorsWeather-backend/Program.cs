@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using ThorsWeather.Clients;
+using ThorsWeather.Controllers;
 using ThorsWeather.Models;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,9 +17,18 @@ builder.Services.AddHttpClient<IDMIClient, DMIClient>(client =>
 
     client.BaseAddress = new Uri(url);
 });
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(name: "_myAllowSpecificOrigins",
+        builder => { builder.WithOrigins("http://localhost:5173"); });
+});
+
 builder.Services.AddControllers();
 
+
 var app = builder.Build();
+app.UseCors("_myAllowSpecificOrigins");
 
 using (var scope = app.Services.CreateScope())
 {

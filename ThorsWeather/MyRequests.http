@@ -1,8 +1,0 @@
-GET HTTPS://localhost:7129/api/dmi
-###
-
-GET HTTP://localhost:5027/api/dmi
-
-###
-
-GET HTTPS://localhost:7129/api/dmi/import
