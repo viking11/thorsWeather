@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ThorsWeather.Clients;
@@ -21,7 +20,7 @@ public class DMIController(DMIContext context, IDMIClient dmiClient) : Controlle
         return Ok(dtos);
     }
 
-    private static DMIWeatherDataDTO ItemToDTO(DMIObservationProperty item) =>
+    private static DMIWeatherDataDTO ItemToDTO(DMIObservationFeature item) =>
         new()
         {
             Type = item.Type,

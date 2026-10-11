@@ -4,5 +4,5 @@ namespace ThorsWeather.Clients;
 
 public interface IDMIClient
 {
-    public Task<List<DMIObservationProperty>> GetWeatherData();
+    public Task<List<DMIObservationFeature>> GetWeatherData();
 }

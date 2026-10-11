@@ -5,7 +5,7 @@ namespace ThorsWeather.Clients;
 
 public class DMIClient(HttpClient client) : IDMIClient
 {
-    public async Task<List<DMIObservationProperty>> GetWeatherData()
+    public async Task<List<DMIObservationFeature>> GetWeatherData()
     {
         var data = await client.GetFromJsonAsync<DMIMeteorologicalObservationDTO>(
             "v2/metObs/collections/observation/items?period=latest-hour"
@@ -15,7 +15,7 @@ public class DMIClient(HttpClient client) : IDMIClient
             throw new Exception("Unable to get data from DMI");
 
         return data
-            .Features.Select(x => new DMIObservationProperty(
+            .Features.Select(x => new DMIObservationFeature(
                 x
             ))
             .ToList();

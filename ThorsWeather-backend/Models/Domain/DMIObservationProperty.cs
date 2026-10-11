@@ -2,14 +2,14 @@ using ThorsWeather.Models.DTO;
 
 namespace ThorsWeather.Models.Domain;
 
-public class DMIObservationProperty
+public class DMIObservationFeature
 {
     public string Type { get; set; }
     public string Id { get; set; }
     public Geometry Geometry { get; set; }
     public ObservationProperties Properties { get; set; }
 
-    public DMIObservationProperty(Feature feature)
+    public DMIObservationFeature(Feature feature)
     {
         Type = feature.Type;
         Id = feature.Id;
@@ -18,7 +18,7 @@ public class DMIObservationProperty
     }
 
     // Entity framework requires empty constructor
-    private DMIObservationProperty()
+    private DMIObservationFeature()
     {
     }
 }
