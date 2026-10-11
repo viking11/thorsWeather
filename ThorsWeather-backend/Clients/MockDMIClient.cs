@@ -1,4 +1,5 @@
 using ThorsWeather.Models.Domain;
+using ThorsWeather.Models.DTO;
 
 namespace ThorsWeather.Clients;
 
@@ -8,8 +9,9 @@ public class MockDMIClient : IDMIClient
     {
         var result = new List<DMIObservationProperty>()
         {
-            new DMIObservationProperty("1", 2.5, new DateTime(), "1"),
-            new DMIObservationProperty("2", 5.5, new DateTime(), "2"),
+            new DMIObservationProperty(new Feature("Feature", "123", new Geometry("Point", [12.123, 15.123]),
+                new ObservationProperties("1", 2.5, new DateTime(), "1"))
+            ),
         };
 
         return Task.FromResult(result);

@@ -24,10 +24,10 @@ public class DMIController(DMIContext context, IDMIClient dmiClient) : Controlle
     private static DMIWeatherDataDTO ItemToDTO(DMIObservationProperty item) =>
         new()
         {
-            ParameterId = item.ParameterId,
-            Value = item.Value,
-            Observed = item.Observed,
-            StationId = item.StationId,
+            Type = item.Type,
+            Id = item.Id,
+            Geometry = item.Geometry,
+            Properties = item.Properties,
         };
 
     [HttpGet("import")]
@@ -36,10 +36,10 @@ public class DMIController(DMIContext context, IDMIClient dmiClient) : Controlle
         var data = await dmiClient.GetWeatherData();
 
         data.ForEach(item =>
-            context.ObservationProperties.Add(
-                new(item.ParameterId, item.Value, item.Observed, item.StationId)
-            )
-        );
+            context.ObservationProperties.Add(new(new Feature(item.Type, item.Id,
+                new Geometry(item.Geometry.Type, item.Geometry.Coordinates),
+                new ObservationProperties(item.Properties.ParameterId, item.Properties.Value, item.Properties.Observed,
+                    item.Properties.StationId)))));
 
         await context.SaveChangesAsync();
 

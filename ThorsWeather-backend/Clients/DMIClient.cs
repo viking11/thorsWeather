@@ -16,10 +16,7 @@ public class DMIClient(HttpClient client) : IDMIClient
 
         return data
             .Features.Select(x => new DMIObservationProperty(
-                x.Properties.ParameterId,
-                x.Properties.Value,
-                x.Properties.Observed,
-                x.Properties.StationId
+                x
             ))
             .ToList();
     }

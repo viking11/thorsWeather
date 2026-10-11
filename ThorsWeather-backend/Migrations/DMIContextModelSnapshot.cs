@@ -17,29 +17,81 @@ namespace ThorsWeather.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.9");
 
-            modelBuilder.Entity("DMIObservationProperty", b =>
+            modelBuilder.Entity("ThorsWeather.Models.Domain.DMIObservationProperty", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<DateTime>("Observed")
+                    b.Property<string>("Id")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("ParameterId")
+                    b.Property<string>("Type")
                         .IsRequired()
                         .HasColumnType("TEXT");
-
-                    b.Property<string>("StationId")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<double>("Value")
-                        .HasColumnType("REAL");
 
                     b.HasKey("Id");
 
                     b.ToTable("ObservationProperties");
+                });
+
+            modelBuilder.Entity("ThorsWeather.Models.Domain.DMIObservationProperty", b =>
+                {
+                    b.OwnsOne("ThorsWeather.Models.DTO.Geometry", "Geometry", b1 =>
+                        {
+                            b1.Property<string>("DMIObservationPropertyId")
+                                .HasColumnType("TEXT");
+
+                            b1.PrimitiveCollection<string>("Coordinates")
+                                .IsRequired()
+                                .HasColumnType("TEXT")
+                                .HasJsonPropertyName("coordinates");
+
+                            b1.Property<string>("Type")
+                                .IsRequired()
+                                .HasColumnType("TEXT")
+                                .HasJsonPropertyName("type");
+
+                            b1.HasKey("DMIObservationPropertyId");
+
+                            b1.ToTable("ObservationProperties");
+
+                            b1.WithOwner()
+                                .HasForeignKey("DMIObservationPropertyId");
+                        });
+
+                    b.OwnsOne("ThorsWeather.Models.DTO.ObservationProperties", "Properties", b1 =>
+                        {
+                            b1.Property<string>("DMIObservationPropertyId")
+                                .HasColumnType("TEXT");
+
+                            b1.Property<DateTime>("Observed")
+                                .HasColumnType("TEXT")
+                                .HasJsonPropertyName("observed");
+
+                            b1.Property<string>("ParameterId")
+                                .IsRequired()
+                                .HasColumnType("TEXT")
+                                .HasJsonPropertyName("parameterId");
+
+                            b1.Property<string>("StationId")
+                                .IsRequired()
+                                .HasColumnType("TEXT")
+                                .HasJsonPropertyName("stationId");
+
+                            b1.Property<double>("Value")
+                                .HasColumnType("REAL")
+                                .HasJsonPropertyName("value");
+
+                            b1.HasKey("DMIObservationPropertyId");
+
+                            b1.ToTable("ObservationProperties");
+
+                            b1.WithOwner()
+                                .HasForeignKey("DMIObservationPropertyId");
+                        });
+
+                    b.Navigation("Geometry")
+                        .IsRequired();
+
+                    b.Navigation("Properties")
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

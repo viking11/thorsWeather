@@ -6,7 +6,9 @@ namespace ThorsWeather.Models;
 public class DMIContext : DbContext
 {
     public DMIContext(DbContextOptions<DMIContext> options)
-        : base(options) { }
+        : base(options)
+    {
+    }
 
     // vi sætter databasen op her, med DbSet
     public DbSet<DMIObservationProperty> ObservationProperties { get; set; }

@@ -1,26 +1,24 @@
+using ThorsWeather.Models.DTO;
+
 namespace ThorsWeather.Models.Domain;
 
 public class DMIObservationProperty
 {
-    public int Id { get; set; }
-    public string ParameterId { get; set; }
-    public double Value { get; set; }
-    public DateTime Observed { get; set; }
-    public string StationId { get; set; }
+    public string Type { get; set; }
+    public string Id { get; set; }
+    public Geometry Geometry { get; set; }
+    public ObservationProperties Properties { get; set; }
 
-    public DMIObservationProperty(
-        string parameterId,
-        double value,
-        DateTime observed,
-        string stationId
-    )
+    public DMIObservationProperty(Feature feature)
     {
-        ParameterId = parameterId;
-        Value = value;
-        Observed = observed;
-        StationId = stationId;
+        Type = feature.Type;
+        Id = feature.Id;
+        Geometry = feature.Geometry;
+        Properties = feature.Properties;
     }
 
     // Entity framework requires empty constructor
-    private DMIObservationProperty() { }
+    private DMIObservationProperty()
+    {
+    }
 }
