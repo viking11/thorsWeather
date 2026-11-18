@@ -46,9 +46,7 @@ export const LeafletMap = ({ selectedAddress }: LeafletMapProps) => {
             selectedAddress.xCoords ?? 0,
           ]}
           icon={defaultIcon}
-        >
-          {/*<Popup>My first popup</Popup>*/}
-        </Marker>
+        ></Marker>
       )}
     </MapContainer>
   );

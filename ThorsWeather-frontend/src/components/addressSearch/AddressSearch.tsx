@@ -12,12 +12,9 @@ export const AddressSearch = ({ setSelectedAddress }: AddressSearchProps) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [searchQueryData, setSearchQueryData] = useState<EntryAddress[]>([]);
 
-  console.log("parsed data", searchQueryData);
-
   useEffect(() => {
     const debounce = setTimeout(async () => {
       if (searchQuery !== "") {
-        console.log(searchQuery);
         const splitQuery = searchQuery.split(" ");
         const query = splitQuery[0].trim();
         const postalCode = splitQuery[2]?.trim();
