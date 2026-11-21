@@ -16,7 +16,7 @@
 
 Skal fixes:
 
-- sørg for at "lat, lng" har samme navn gennem hele flowet.
+- ~~sørg for at "lat, lng" har samme navn gennem hele flowet.~~
 - kig alle "todos" igennem og fix dem
 
 URL som giver seneste times vejr temp, ved station id:

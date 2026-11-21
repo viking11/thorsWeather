@@ -10,19 +10,8 @@ POST https://localhost:7129/api/weather/getWeatherDataForCoordinates
 
 ###
 
-GET https://localhost:7129/api/weather/getWeatherDataForCoordinates
-Content-Type: application/json
-
-{
-  "longitude": 56.26158454,
-  "latitude": 10.08341841
-}
+GET https://localhost:7129/api/weather/getWeatherDataForCoordinates?lat=56.26158454&lng=10.08341841
 
 ###
 
-GET https://localhost:7129/api/weather/getWeatherDataForCoordinates
-Content-Type: application/json
-
-{
-  "longitude": null
-}
+GET https://localhost:7129/api/weather/getWeatherDataForCoordinates?lat=95&lng=10

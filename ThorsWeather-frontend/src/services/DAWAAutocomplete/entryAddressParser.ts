@@ -8,8 +8,8 @@ export type EntryAddress = {
   postalCode: string;
   postalName: string;
   status: number | null;
-  xCoords: number | null;
-  yCoords: number | null;
+  lng: number | null;
+  lat: number | null;
 };
 
 export const entryAddressParser = (json: any[]): EntryAddress[] => {
@@ -28,8 +28,8 @@ export const entryAddressParser = (json: any[]): EntryAddress[] => {
       postalCode: entryAdress.postnr ?? "",
       postalName: entryAdress.postnrnavn ?? "",
       status: entryAdress.status ?? null,
-      xCoords: entryAdress.x ?? null,
-      yCoords: entryAdress.y ?? null,
+      lng: entryAdress.x ?? null, // DAWA x = longitude (WGS84)
+      lat: entryAdress.y ?? null, // DAWA y = latitude (WGS84)
     };
   });
 };

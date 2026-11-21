@@ -10,20 +10,12 @@ export type ThorsWeatherTemperature = {
 };
 
 const fetchThorsWeatherTemperature = async (
-  longitude: number,
-  latitude: number,
+  lat: number,
+  lng: number,
 ): Promise<ThorsWeatherTemperature> => {
-  const params = new URLSearchParams({longitude: String(longitude), latitude: String(latitude)});
+  const params = new URLSearchParams({ lat: String(lat), lng: String(lng) });
   const url = `${HOST}/api/weather/getWeatherDataForCoordinates?${params}`;
   const res = await fetch(url);
-  // const url = `${HOST}/api/weather/getWeatherDataForCoordinates`;
-  // const res = await fetch(url, {
-  //   method: "GET",
-  //   headers: {
-  //     "Content-Type": "application/json",
-  //   },
-  //   body: JSON.stringify({ longitude, latitude }),
-  // });
 
   if (!res.ok) {
     throw new Error(`Failed to fetch weather data: ${res.statusText}`);
@@ -40,19 +32,19 @@ export const useThorsWeatherTemperature = (
     queryFn: () => {
       if (
         !selectedAddress ||
-        selectedAddress.xCoords == null ||
-        selectedAddress.yCoords == null
+        selectedAddress.lat == null ||
+        selectedAddress.lng == null
       ) {
         throw new Error("No address selected");
       }
       return fetchThorsWeatherTemperature(
-        selectedAddress.yCoords,
-        selectedAddress.xCoords,
+        selectedAddress.lat,
+        selectedAddress.lng,
       );
     },
     enabled:
       selectedAddress !== null &&
-      selectedAddress.xCoords !== null &&
-      selectedAddress.yCoords !== null,
+      selectedAddress.lat !== null &&
+      selectedAddress.lng !== null,
   });
 };

@@ -34,17 +34,14 @@ export const LeafletMap = ({ selectedAddress }: LeafletMapProps) => {
 
       {selectedAddress && (
         <LeafletMapController
-          center={[selectedAddress.yCoords ?? 0, selectedAddress.xCoords ?? 0]}
+          center={[selectedAddress.lat ?? 0, selectedAddress.lng ?? 0]}
           zoom={15}
         />
       )}
 
       {selectedAddress && (
         <Marker
-          position={[
-            selectedAddress.yCoords ?? 0,
-            selectedAddress.xCoords ?? 0,
-          ]}
+          position={[selectedAddress.lat ?? 0, selectedAddress.lng ?? 0]}
           icon={defaultIcon}
         ></Marker>
       )}
