@@ -1,15 +1,15 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using ThorsWeather.Clients;
 using ThorsWeather.Models;
 using ThorsWeather.Models.Domain;
 using ThorsWeather.Models.DTO;
+using ThorsWeather.Services;
 
 namespace ThorsWeather.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-public class DMIController(DMIContext context, IDMIClient dmiClient) : ControllerBase
+public class DMIController(DMIContext context, DMIImportService importService) : ControllerBase
 {
     // GET: api/dmi
     [HttpGet]
@@ -29,19 +29,11 @@ public class DMIController(DMIContext context, IDMIClient dmiClient) : Controlle
             Properties = item.Properties,
         };
 
+    // GET: api/dmi/import (manual trigger; the same import also runs on a schedule)
     [HttpGet("import")]
     public async Task<IActionResult> Import()
     {
-        var data = await dmiClient.GetWeatherData();
-
-        data.ForEach(item =>
-            context.ObservationProperties.Add(new(new Feature(item.Type, item.Id,
-                new Geometry(item.Geometry.Type, item.Geometry.Coordinates),
-                new ObservationProperties(item.Properties.ParameterId, item.Properties.Value, item.Properties.Observed,
-                    item.Properties.StationId)))));
-
-        await context.SaveChangesAsync();
-
-        return Ok();
+        var count = await importService.ImportLatestAsync(HttpContext.RequestAborted);
+        return Ok(new { stations = count });
     }
 }

@@ -13,12 +13,25 @@ export const LandingPage = () => {
   console.log("selectedAddress: ", selectedAddress);
 
   return (
-    <Box sx={{ display: "flex", marginTop: 10 }}>
-      <Box sx={{ width: "25%", marginRight: 2 }}>
+    <Box
+      sx={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "flex-start",
+        gap: 2,
+        width: "100%",
+        maxWidth: 1200,
+        mx: "auto",
+        mt: 4,
+        px: 2,
+      }}
+    >
+      <Box sx={{ width: "30%" }}>
         <AddressSearch setSelectedAddress={setSelectedAddress} />
         <Box
           sx={{
             display: "flex",
+            mt: 3,
             height: "100%",
             alignItems: "center",
             justifyContent: "center",

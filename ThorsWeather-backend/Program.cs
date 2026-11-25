@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using ThorsWeather.Clients;
 using ThorsWeather.Models;
+using ThorsWeather.Options;
+using ThorsWeather.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +18,12 @@ builder.Services.AddHttpClient<IDMIClient, DMIClient>(client =>
 
     client.BaseAddress = new Uri(url);
 });
+
+builder.Services.Configure<DMIImportOptions>(
+    builder.Configuration.GetSection(DMIImportOptions.SectionName)
+);
+builder.Services.AddScoped<DMIImportService>();
+builder.Services.AddHostedService<DMIImportWorker>();
 
 builder.Services.AddCors(options =>
 {
