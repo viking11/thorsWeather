@@ -10,8 +10,6 @@ export const LandingPage = () => {
     null,
   );
 
-  console.log("selectedAddress: ", selectedAddress);
-
   return (
     <Box
       sx={{

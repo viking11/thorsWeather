@@ -6,7 +6,7 @@
     coordinates: number[];
   };
   properties: {
-    observed: string;
+    observed: Date;
     parameterId: string;
     stationId: string;
     value: number;
@@ -22,7 +22,7 @@ export const DMIParserArray = (json: any[]): DMIData[] => {
       coordinates: item.geometry.coordinates,
     },
     properties: {
-      observed: item.properties.observed, // TODO: Needs to be parsed to a date.
+      observed: new Date(item.properties.observed),
       parameterId: item.properties.parameterId,
       stationId: item.properties.stationId,
       value: item.properties.value,

@@ -62,9 +62,9 @@ export const TemperatureDisplay = ({
   );
 };
 
-const getDate = (date: string) => {
-  if (!date) return "No date available";
-  return new Date(date).toLocaleString("da-DK", {
+const getDate = (date: Date) => {
+  if (isNaN(date.getTime())) return "No date available";
+  return date.toLocaleString("da-DK", {
     year: "numeric",
     month: "2-digit",
     day: "2-digit",

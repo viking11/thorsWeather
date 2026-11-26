@@ -1,13 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import type { EntryAddress } from "./DAWAAutocomplete/entryAddressParser.ts";
 import { HOST } from "../utils/Constants.ts";
+import {
+  ThorsWeatherTemperatureParser,
+  type ThorsWeatherTemperature,
+} from "../parsers/ThorsWeatherTemperatureParser.ts";
 
 export const WeatherQueryKey = "WeatherQueryKey";
-
-export type ThorsWeatherTemperature = {
-  value: number;
-  observed: string;
-};
 
 const fetchThorsWeatherTemperature = async (
   lat: number,
@@ -21,7 +20,8 @@ const fetchThorsWeatherTemperature = async (
     throw new Error(`Failed to fetch weather data: ${res.statusText}`);
   }
 
-  return res.json();
+  const json = await res.json();
+  return ThorsWeatherTemperatureParser(json);
 };
 
 export const useThorsWeatherTemperature = (
